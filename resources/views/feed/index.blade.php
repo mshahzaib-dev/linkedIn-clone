@@ -70,7 +70,7 @@
                      style="width:72px;height:72px;" alt="John Doe">
             </div>
             <div class="px-3 pb-2 text-center" style="margin-top:4px;">
-                <a href="{{ url('/profile/me') }}"
+                <a href="{{ route('profile.show') }}"
                    class="text-decoration-none text-dark fw-bold d-block" style="font-size:15px;line-height:1.3;">
                     John Doe
                 </a>

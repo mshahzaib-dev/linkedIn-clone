@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\SocialController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // ══════════════════════════════════════
@@ -54,9 +55,19 @@ Route::post('/email/verification-notification', function (\Illuminate\Http\Reque
 // ══════════════════════════════════════
 //  APP ROUTES
 // ══════════════════════════════════════
-Route::get('/feed',          fn() => view('feed.index'))->name('feed');
-Route::post('/posts',        fn() => redirect('/feed'))->name('posts.store');
-Route::get('/profile/{user?}', fn() => view('profile.show'))->name('profile');
+
+
+Route::controller(ProfileController::class)->middleware('auth')->group(function () {
+    Route::get('/feed', 'feed')->name('feed');
+    Route::prefix('/profile')->name('profile.')->group(function () {
+        Route::get('/me', 'show')->name('show');
+        Route::post('/store', 'store')->name('store');
+        Route::post('/cover_image', 'CoverImage')->name('CoverImage');
+        Route::post('/image', 'ProfileImage')->name('ProfileImage');
+        Route::post('/about', 'about')->name('about');
+    });
+});
+
 Route::get('/network',       fn() => view('network.index'))->name('network');
 Route::get('/notifications', fn() => view('notifications.index'))->name('notifications');
 Route::get('/messaging',     fn() => view('messaging.index'))->name('messaging');

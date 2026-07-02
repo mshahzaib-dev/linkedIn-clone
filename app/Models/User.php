@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 
-#[Fillable(['name', 'username', 'email', 'password', 'password_text','provider','provider_id','email_verified_at'])]
+#[Fillable(['name', 'username', 'email', 'password', 'password_text', 'provider', 'provider_id', 'email_verified_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -32,6 +32,11 @@ class User extends Authenticatable implements MustVerifyEmail
             'is_private' => 'boolean',
             'last_login_at' => 'datetime',
         ];
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'username';
     }
 
     public function profile()
